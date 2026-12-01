@@ -21,8 +21,8 @@ const SECTION_IDS = [
   "hero",
   "about",
   "experience",
-  "education-skills",
   "projects",
+  "education-skills",
   "learning-certifications",
   "contact",
 ];
@@ -108,16 +108,6 @@ export default function V2HomePage() {
           </div>
         </section>
 
-        <section
-          id="education-skills"
-          className="v2-section flex flex-col justify-center"
-        >
-          <div className="v2-section-inner">
-            <h2 className="v2-section-title">Education & Skills</h2>
-            <V2EducationSkillsSection />
-          </div>
-        </section>
-
         <section id="projects" className="v2-section">
           <div className="v2-section-inner">
             <h2 className="v2-section-title">Project Highlights</h2>
@@ -126,6 +116,16 @@ export default function V2HomePage() {
                 <V2ProjectCard key={project.title} project={project} />
               ))}
             </div>
+          </div>
+        </section>
+
+        <section
+          id="education-skills"
+          className="v2-section flex flex-col justify-center"
+        >
+          <div className="v2-section-inner">
+            <h2 className="v2-section-title">Education & Skills</h2>
+            <V2EducationSkillsSection />
           </div>
         </section>
 

@@ -691,7 +691,7 @@ export default function Portfolio() {
                                     aria-label="AI-assisted"
                                   />
                                   <span className="text-[10px] font-medium lowercase tracking-wide text-muted-foreground">
-                                    vibe coded
+                                    AI augmented
                                   </span>
                                 </>
                               )}

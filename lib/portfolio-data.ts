@@ -20,8 +20,10 @@ export type PortfolioProject = {
   bonuses: Array<{ text: string; media: string }>;
   vibeCoded?: boolean;
   repoUrl?: string;
+  liveUrl?: string;
   highlight?: string;
   hideMedia?: boolean;
+  featured?: boolean;
 };
 
 export type PortfolioTechIcon = "Code2" | "Terminal" | "Database" | "Braces" | "Cloud" | "Server";
@@ -349,6 +351,155 @@ export const portfolioExperiences: PortfolioExperience[] = [
   ];
 
 export const portfolioProjects: PortfolioProject[] = [
+    {
+      title: "FixPH",
+      type: "Professional",
+      vibeCoded: true,
+      featured: true,
+      liveUrl: "https://fixph.org/",
+      summary:
+        "A full-stack civic-problem platform at fixph.org where people document real-world problems in the Philippines, propose solutions with references, and discuss them. Problems are tagged by category and a hierarchical location (country, region, province, city), and admins review user suggestions, handle reports, and apply account sanctions.",
+      techStack: [
+        "Python",
+        "Django 5.2",
+        "Django REST Framework",
+        "django-rest-knox",
+        "drf-spectacular",
+        "React 18",
+        "TypeScript",
+        "Vite",
+        "Redux Toolkit / RTK Query",
+        "TipTap",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "AWS (EC2, RDS, S3, CodeDeploy)",
+        "Docker Compose",
+        "Nginx",
+        "Cloudflare",
+        "Vitest",
+      ],
+      learned: [
+        "Built an idempotent, crash-safe draft-to-publication pipeline: immutable claim tokens, optimistic revision conflicts (structured 409s), storage I/O kept outside the DB transaction, and locked orphan-upload cleanup",
+        "Centralized moderation policy in one module: graduated sanctions (warning, comment or solution restriction, temporary or permanent suspension), time-aware expiry, an audit trail, and structured 403s the frontend uses to refresh account state",
+        "Implemented multi-tab, expiry-aware session handling on the frontend with storage-event sync, request cancellation, and API cache resets on account change",
+        "Designed environment isolation for staging and production: resource-name marker guards at startup, a CodeDeploy tripwire spec, no automatic migrations, and a dry-run S3 media migration tool",
+        "Added privacy-minimizing admin analytics (allowlisted events, no IPs or free-form URLs) and a read-only API delivery audit command with query counts, payload sizes, and EXPLAIN support",
+        "Lab Lighthouse results for the landing page: mobile performance 66 to 86, mobile LCP 8.5 s to 4.0 s, main JS about 397 KB to about 176 KB gzipped",
+        "Backed by about 270 backend test methods and about 60 frontend test files (counted statically), plus a candid production-readiness self-audit in the docs",
+      ],
+      highlight:
+        "My main portfolio highlight. A mature monorepo with moderation, drafts, analytics, and an isolated staging and production pipeline. There are no usage or adoption metrics in the repo, so I don't claim any. The self-audit in docs/ shows where the remaining risks are.",
+      bonuses: [],
+    },
+    {
+      title: "Progenitor Internal Platform",
+      type: "Professional",
+      vibeCoded: true,
+      summary:
+        "The internal single sign-on portal for Progenitor, the company I co-founded with friends. It serves our Google Workspace accounts and hosts three tools behind one login: Notebook (real-time collaborative documents), Lead Generator (map-based sales prospecting), and Kanban (boards, tickets, and task requests with a review workflow).",
+      techStack: [
+        "Python",
+        "Django 6",
+        "Django REST Framework",
+        "django-allauth",
+        "Channels",
+        "pycrdt-websocket",
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS v4",
+        "TanStack Query",
+        "Tiptap",
+        "Yjs",
+        "Google Maps JS API",
+        "PostgreSQL",
+        "Redis",
+        "Docker Compose",
+        "Nginx",
+        "AWS CodeDeploy",
+      ],
+      learned: [
+        "Built a Lead Generator search engine that runs as resumable, time-bounded steps (at most 3 API calls per step, none started after 12 s) with adaptive subdivision of map cells that hit the API's 20-result cap",
+        "Enforced Google Places quotas with a row-locked check and a conditional UPDATE so the monthly free-tier cap stays exact across gunicorn workers, with an audit event per counted call",
+        "Wrote an SSRF-hardened website fetcher for email discovery: DNS resolved first, public-IP-only, connection pinned to the vetted IP, manual redirect re-checks, wall-clock deadline, body cap, and robots.txt",
+        "Implemented real-time Notebook collaboration with Yjs and pycrdt over Channels and Redis, with the WebSocket consumer dropping viewer writes server-side using the same membership checks as the REST API",
+        "Designed a plugin architecture where tools register in one place per side and core never imports a tool; tests enforce it with AST import scans, foreign-key audits, and boot tests for every tool-enable combination",
+        "Production settings fail fast on weak secrets or missing OAuth, hosts, PostgreSQL, or Redis config; Google login verifies a verified in-domain email before any session or user row exists",
+        "Backend suite of 360 tests passes on SQLite. The PostgreSQL 16 CI workflow is written but has not been run, and the frontend has no automated unit tests",
+      ],
+      highlight:
+        "Cost-safe Google Places pipeline, SSRF-hardened fetching, and CRDT collaboration with server-enforced authorization. No usage analytics exist in the repo, so I make no adoption claims.",
+      bonuses: [],
+    },
+    {
+      title: "PPT to SCORM 2004",
+      type: "Professional",
+      vibeCoded: true,
+      summary:
+        "A Windows desktop app (Python, PySide6) and CLI that converts PowerPoint decks into LMS-ready single-SCO SCORM 2004 packages, with optional AI-generated lessons and assessments. It offers Visual Preservation, Smart Learning, and Hybrid Learning modes, and can reopen exported ZIPs for editing.",
+      techStack: [
+        "Python",
+        "PySide6",
+        "pywin32 (PowerPoint COM)",
+        "python-pptx",
+        "Jinja2",
+        "OpenAI API (Structured Outputs)",
+        "Vanilla JavaScript",
+        "SCORM 2004",
+        "pytest",
+        "PyInstaller",
+        "Ruff",
+      ],
+      learned: [
+        "Built process-safe PowerPoint COM automation: PID-scoped lifecycle tracking, attaching to the user's open PowerPoint, closing only presentations the job opened, and restoring changed settings",
+        "Wrapped LLM output in strict JSON-schema validation, local integrity and quality checks, bounded repair loops, exact-count exam guarantees, and recovery drafts saved during generation",
+        "Hardened re-import of exported SCORM ZIPs: path traversal, symlink, encrypted and duplicate entry checks, size limits, XML DOCTYPE rejection, and no code execution, with the player rebuilt from trusted templates",
+        "Wrote a standards-aware SCORM 2004 runtime: completion kept separate from pass/fail, validated suspend_data on resume, strict lesson gating, and save retries",
+        "Built an editor with autosave using atomic writes, undo and redo, cancellable background workers, and an isolated local preview server bound to 127.0.0.1",
+        "426 passing unit tests plus 38 Node-based tests that run the shipped player JS. Real-LMS sign-off is not yet recorded and the repo has no CI",
+      ],
+      highlight:
+        "An early-version (0.1.0) internal tool of about 12k lines of Python. No measured results are in the repo, so I make no ROI or adoption claims.",
+      bonuses: [],
+    },
+    {
+      title: "Progenitor Solutions Website",
+      type: "Professional",
+      vibeCoded: true,
+      liveUrl: "https://www.progenitor.ph/",
+      summary:
+        "The marketing site and lead-intake platform for Progenitor Solutions (progenitor.ph), a Philippine software services company I co-founded with friends. It combines a public React site, a self-serve quote engine that gives planning-grade prices for websites, apps, automation, data and AI work, and a JWT-protected staff dashboard.",
+      techStack: [
+        "Python",
+        "FastAPI",
+        "Pydantic v2",
+        "PyJWT",
+        "bcrypt",
+        "Pillow",
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS 4",
+        "Framer Motion",
+        "AWS EC2",
+        "CodeDeploy",
+        "Nginx",
+        "systemd",
+        "Let's Encrypt",
+      ],
+      learned: [
+        "Built a server-authoritative quote engine: browser-sent amounts are ignored and recomputed from the live catalog, with stale items dropped and noted for staff",
+        "Wrote a declarative, table-driven rules engine (about 1,350 lines) with no price multipliers, plus import-time invariant checks that stop the module from loading if a rule is invalid",
+        "Kept Python and TypeScript price math identical using shared JSON fixtures, mirrored JavaScript rounding, and installment math that always sums exactly",
+        "Built the staff dashboard: lead inbox, installment decisions, margin check, pricing catalog editor, and a portfolio CMS with drag-and-drop ordering and WebP image uploads",
+        "Hardened production: refuses to boot with default secrets, Cloudflare-aware rate limiting, honeypot, leads saved before email, and staff-only margins kept out of the public API",
+        "Created an idempotent deploy pipeline with fingerprint-based install skipping, Nginx edits with nginx -t and rollback, and a health-check gate; a Vite plugin generates per-route HTML for social link previews",
+        "83 backend tests pass. Storage is atomic-write JSON files (no database) and there is no CI",
+      ],
+      highlight:
+        "Trust-boundary thinking applied to pricing: the server recomputes every quote, and cross-stack parity tests keep the two implementations honest. No traffic or conversion data is in the repo, so I make no business claims.",
+      bonuses: [],
+    },
     {
       title: "GHL Round Robin Calendar Automation",
       type: "Professional",

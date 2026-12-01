@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe, Sparkles } from "lucide-react";
 import {
   shouldShowProjectMedia,
   type PortfolioProject,
@@ -13,7 +13,7 @@ import { V2LazyImage } from "./V2LazyImage";
 import { V2SkillGlassIcon } from "./V2SkillGlassIcon";
 
 export function V2ProjectCard({ project }: { project: PortfolioProject }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(Boolean(project.featured));
   const [lightbox, setLightbox] = useState<{
     src: string;
     alt: string;
@@ -39,14 +39,19 @@ export function V2ProjectCard({ project }: { project: PortfolioProject }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-xl font-semibold">{project.title}</h3>
                   <span className="v2-tech-pill">{project.type}</span>
+                  {project.featured && (
+                    <span className="v2-tech-pill v2-featured-pill">
+                      Main highlight
+                    </span>
+                  )}
                 </div>
                 {project.vibeCoded && (
-                  <span className="v2-vibe-hint" title="AI-assisted development">
+                  <span className="v2-vibe-hint" title="AI-augmented development">
                     <V2SkillGlassIcon
                       className="v2-vibe-glass-icon"
                       icon={<Sparkles className="w-3 h-3" />}
                     />
-                    vibe coded
+                    AI augmented
                   </span>
                 )}
               </div>
@@ -58,6 +63,24 @@ export function V2ProjectCard({ project }: { project: PortfolioProject }) {
             </div>
             <p className="leading-relaxed">{project.summary}</p>
           </button>
+
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="v2-live-link"
+              aria-label={`Visit ${project.title} live site (opens in a new tab)`}
+            >
+              <span className="v2-live-dot" aria-hidden="true" />
+              <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="v2-live-label">Live</span>
+              <span className="v2-live-host">
+                {project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+              </span>
+              <ArrowUpRight className="v2-live-arrow w-4 h-4 shrink-0" aria-hidden="true" />
+            </a>
+          )}
 
           <V2CollapsiblePanel open={isOpen}>
             <div className="pt-4 border-t border-white/10 mt-4">

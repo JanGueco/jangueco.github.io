@@ -16,12 +16,12 @@ const NAV_ITEMS = [
   { sectionId: "hero", label: "Home", icon: FiHome },
   { sectionId: "about", label: "About", icon: FiUser },
   { sectionId: "experience", label: "Experience", icon: FiBriefcase },
+  { sectionId: "projects", label: "Projects", icon: FiFolder },
   {
     sectionId: "education-skills",
     label: "Education",
     icon: FiBook,
   },
-  { sectionId: "projects", label: "Projects", icon: FiFolder },
   {
     sectionId: "learning-certifications",
     label: "Learning",
